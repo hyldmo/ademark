@@ -2,9 +2,9 @@
   "ade": "farero",
   "runs": 5,
   "passed": 5,
-  "at": "2026-12-02T17:54:11.370Z",
-  "harnessCommit": "cc224e1b11125ecdc04b3245ee07c30a3fc957c8",
-  "version": "1.319.2",
-  "bundleSha256": "09e09af7f046576aee7c2a51cae05c806ba6bd386407fed57b455c5d0236c65b",
+  "at": "2026-12-08T17:32:25.848Z",
+  "harnessCommit": "5aa2b3370d9adea467896aafca526a0a0cc6b451",
+  "version": "1.361.0",
+  "bundleSha256": "e9dd5161d53af549214304f8965c6a163f62daedf82c0abcb39464747127aef4",
   "failures": []
 }

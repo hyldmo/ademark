@@ -816,6 +816,23 @@ Adapter `codex-app`:
 | `quit` | default |
 | `processes` | unknown, find in pilot |
 
+### 3.18 Farero
+
+| Field | Value |
+|---|---|
+| Adapter ID | `farero` (`bench/adapters/farero.ts`) |
+| Maker, URL | Farero, https://farero.ai |
+| Installer | https://updates.farero.ai/download/macos |
+| Version | Read from the installed Desktop bundle and record the managed runtime release at calibration |
+| Family | EL-SDK (Electron Desktop, local app and runtime, Claude Agent SDK) |
+| Sign-in | Farero account for Desktop, system Claude Code account for Claude |
+| Drive (setup) | Register the arena path as a local repository and open a workspace from it |
+| New thread (A3) | Cmd+T in the workspace with the chat pane focused |
+| Send | Paste with Cmd+V and send with Return with the default composer settings |
+| Orchestration (C1) | Farero delegation is available. The trigger and arena checkout need calibration |
+| Processes | Desktop and helpers, plus the managed app and runtime jobs. Confirm labels and paths in the pilot |
+| Local only | Connect Desktop to its local installation and use the local Claude runner |
+
 ## 4. Summary
 
 | ADE | Adapter ID | Family | Drive for setup | C1 trigger | Top fairness traps |

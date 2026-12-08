@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "ade": "farero",
+  "app": {
+    "path": "/Applications/Farero.app",
+    "version": "1.361.0",
+    "bundleSha256": "e9dd5161d53af549214304f8965c6a163f62daedf82c0abcb39464747127aef4",
+    "processNames": [
+      "Farero Helper",
+      "Farero Helper (Renderer)",
+      "Farero Helper (GPU)",
+      "Farero Helper (Plugin)",
+      "tray-helper"
+    ]
+  },
+  "window": {
+    "w": 1600,
+    "h": 1000
+  },
+  "calibration": {
+    "appName": "/Applications/Farero.app",
+    "bundleId": "ai.farero.desktop",
+    "composerRect": {
+      "x": 360,
+      "y": 920,
+      "w": 1000,
+      "h": 44
+    },
+    "activeComposerRect": null,
+    "launchComposerRect": {
+      "x": 358,
+      "y": 905,
+      "w": 850,
+      "h": 45
+    },
+    "threadRect": {
+      "x": 345,
+      "y": 140,
+      "w": 1180,
+      "h": 760
+    },
+    "focusClick": {
+      "x": 720,
+      "y": 940
+    },
+    "masks": [],
+    "drive": "keys",
+    "dataDirs": [
+      "~/Library/Application Support/farero/farero.db",
+      "~/Library/Application Support/farero/farero.db-wal",
+      "~/Library/Application Support/farero/farero.db-shm",
+      "~/Library/Application Support/farero/prefs.json",
+      "~/.farero"
+    ],
+    "launchAgents": []
+  },
+  "login": {
+    "kind": "app",
+    "files": [
+      "~/Library/Application Support/farero/account.json"
+    ],
+    "signIn": "Sign in to the local Farero installation once with Google or GitHub. Claude runs the account's own claude login."
+  },
+  "reset": {
+    "seeds": [
+      "Library/Application Support/farero/farero.db",
+      "Library/Application Support/farero/prefs.json"
+    ],
+    "jsonKeys": []
+  },
+  "steps": {
+    "afterLaunch": [
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 1000
+        },
+        "texts": [
+          "What would you",
+          "In progress"
+        ],
+        "timeoutMs": 30000
+      }
+    ],
+    "openProject": [
+      {
+        "kind": "open",
+        "bundleId": "ai.farero.desktop"
+      },
+      {
+        "kind": "wait",
+        "ms": 500
+      },
+      {
+        "kind": "click",
+        "point": {
+          "x": 520,
+          "y": 841
+        }
+      },
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 140
+        },
+        "text": "New workspace",
+        "timeoutMs": 15000
+      },
+      {
+        "kind": "wait",
+        "ms": 1000
+      },
+      {
+        "kind": "click",
+        "point": {
+          "x": 340,
+          "y": 88
+        }
+      },
+      {
+        "kind": "paste",
+        "text": "${worktree}"
+      },
+      {
+        "kind": "wait",
+        "ms": 500
+      },
+      {
+        "kind": "enter"
+      },
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 0,
+          "y": 900,
+          "w": 1600,
+          "h": 100
+        },
+        "text": "Create empty workspace",
+        "timeoutMs": 15000
+      },
+      {
+        "kind": "wait",
+        "ms": 1000
+      },
+      {
+        "kind": "click",
+        "point": {
+          "x": 800,
+          "y": 969
+        }
+      },
+      {
+        "kind": "wait",
+        "ms": 3000
+      },
+      {
+        "kind": "clickIfText",
+        "region": {
+          "x": 0,
+          "y": 900,
+          "w": 1600,
+          "h": 100
+        },
+        "texts": [
+          "Create empty workspace"
+        ],
+        "point": {
+          "x": 800,
+          "y": 969
+        },
+        "timeoutMs": 2000,
+        "confirmGone": true
+      },
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 345,
+          "y": 140,
+          "w": 1180,
+          "h": 760
+        },
+        "text": "No messages yet",
+        "timeoutMs": 30000
+      },
+      {
+        "kind": "click",
+        "point": {
+          "x": 720,
+          "y": 940
+        }
+      }
+    ],
+    "configure": {
+      "claude": []
+    },
+    "quit": [],
+    "beforeColdQuit": [
+      {
+        "kind": "keys",
+        "combo": "cmd+t"
+      },
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 345,
+          "y": 140,
+          "w": 1180,
+          "h": 760
+        },
+        "text": "No messages yet",
+        "timeoutMs": 15000
+      }
+    ],
+    "beforeRelaunchQuit": [
+      {
+        "kind": "keys",
+        "combo": "cmd+t"
+      },
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 345,
+          "y": 140,
+          "w": 1180,
+          "h": 760
+        },
+        "text": "No messages yet",
+        "timeoutMs": 15000
+      }
+    ]
+  },
+  "timed": {
+    "launch": [
+      {
+        "kind": "open",
+        "bundleId": "ai.farero.desktop"
+      }
+    ],
+    "newThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+t"
+      }
+    ],
+    "send": [
+      {
+        "kind": "enter"
+      }
+    ],
+    "shortThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "type",
+        "text": "replay:seed"
+      },
+      {
+        "kind": "wait",
+        "ms": 650
+      },
+      {
+        "kind": "enter"
+      }
+    ],
+    "longThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "type",
+        "text": "LONGTHREAD-END"
+      },
+      {
+        "kind": "wait",
+        "ms": 650
+      },
+      {
+        "kind": "enter"
+      }
+    ]
+  },
+  "waitDone": {
+    "cwd": "any",
+    "idleFallback": false
+  },
+  "processes": {
+    "vendorDirs": [
+      "~/Library/Application Support/farero/runtime"
+    ],
+    "launchAgentLabels": [],
+    "teamId": "3RC6Y6V9VU",
+    "agentExecutables": [
+      "claude",
+      "/Users/ademark/.local/share/claude/versions/"
+    ]
+  },
+  "orchestrationTrigger": {
+    "notCalibrated": "Farero has delegation and Workflows; no C1 trigger line is proven yet."
+  },
+  "notes": [
+    "Calibrated 2026-11-23 on Farero 1.241.0 (Desktop, app and runtime), macOS user ademark, window 1600 x 1000.",
+    "Settings (Farero > Settings): Claude runtime On PATH (~/.local/bin/claude), account Main (this computer's sign-in), new-chat default Claude Opus 5.5 (catalog id opus), effort High, Full access, Fast off, Auto model routing off (routing.json defaultAuto false), usage analytics off, updates off (runtime/settings.json mode off).",
+    "Service: Desktop is a client of a local service, two launchd jobs com.farero.app.<id> and com.farero.runtime.<id> run from ~/Library/Application Support/farero/runtime with KeepAlive. A plain quit closes Desktop only. reset() in farero.ts quits Desktop, runs the host's own `service stop` (what the tray's Quit Farero runs), waits until no process runs from the runtime folder, and only then moves state aside. Desktop's launch runs `service ensure`, so both jobs start again after launch() set the block's variables in launchd.",
+    "processNames lists only Desktop helpers: the runtime host is also an executable named Farero (host.noindex/Farero.app), and a name match would let the generic reset kill the service.",
+    "Known Farero 1.241.0 behaviour after a full stop: the first runtime start exits with 'Previous runtime incarnation is awaiting scoped process recovery' and launchd restarts it; the runtime is ready about 15 s after Desktop opens. Desktop shows 'Agent runtime reconnecting' meanwhile.",
+    "New thread: Cmd+T opens the chat and focuses its composer on Farero 1.319.2. The timed action is Cmd+T. The workspace setup clicks the first composer before sending its seed.",
+    "Project: from the empty home screen, Start a coding task opens New workspace. Enter adds the repository, then Create empty workspace makes a managed worktree. If the button still shows 3 s after the click, the profile clicks it once more: right after a service start, the button can still be disabled while the app loads its model settings. waitDone looks for the Claude session in that worktree.",
+    "Reset state: farero.db (with -wal/-shm), prefs.json (drafts, read marks) and ~/.farero (worktrees). The seed holds farero.db and prefs.json saved with the service stopped, signed in, with 0 workspaces, conversations, entries and turns. The managed install (runtime/), identity files and settings stay.",
+    "calibration.appName is the bundle path, not the name: the managed host bundle (ai.farero.host, BackgroundOnly) that runs the service and every `farero` CLI is also registered with LaunchServices as \"Farero\", so `quit app \"Farero\"` can address it and fail with -600. `quit app \"/Applications/Farero.app\"` reaches Desktop only, and is a no-op when Desktop is not running.",
+    "A1 and A2 open a blank chat before quitting so Desktop restores a visible composer. A11 selects the replay threads through search so the switch can repeat from either chat.",
+    "Farero 1.353.0 focuses the restored chat's composer when Desktop opens (Farero pull request 1738). The launch trigger is the open alone, with no wait before the probe.",
+    "A2 follows a normal quit, as Cmd-Q: Desktop closes and the service and its runtime keep running, which is what TESTS.md A2 asks for (daemons left alive). Farero 1.241.0 relaunched Desktop as a hidden tray process after that quit, so A2 used the service menu’s Quit Farero until 1.353.0; on 1.353.0 no Desktop process came back within 30 s of the quit (2026-12-07). Quit Farero also left Desktop’s static Connecting page on screen for about 5 s, which tripped the 5 s capture-stall rule (gate-farero-2026-12-07T10-05-38Z-2). A9 uses Quit Desktop and measures the service and agents that remain.",
+    "Calibrated again on 2026-12-07 on Farero 1.361.0: the Desktop app from the public macOS package (https://updates.farero.ai/download/macos, farero-1.361.0-macos-arm64.pkg) and the managed app and runtime installed with `curl -fsSL https://updates.farero.ai/install.sh | sh -s -- --channel 1.361.0`. The seed from 1.319.2 opens unchanged.",
+    "openProject activates Farero before its first click. `open` alone leaves another app in front after a launch, the harness click does not activate the app, and a window that is not key takes the first click as activation (launch smoke farero13530f, 2026-12-07: the click on Start a coding task left the home screen unchanged). The same order as monocode configure.claude. It also waits 1 s after New workspace shows: the sheet is still moving in, and a click on the path field at once leaves it unfocused, so the paste is lost (launch smoke farero13530g).",
+    "launchComposerRect spans y 905 to 950 on 1.353.0. While the restored chat loads, a \"Loading model controls…\" line under the composer toolbar lifts the text line to about y 912 to 930; once loaded it sits at about y 930 to 948. The 1.319.2 rect (y 922, h 34) saw only the loaded position, so the first read came late (launch smoke farero13530h, A1 30 and 62 characters, A2 25 to 27)."
+  ]
+}

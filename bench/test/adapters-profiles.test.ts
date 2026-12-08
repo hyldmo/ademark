@@ -387,9 +387,17 @@ describe("validateProfile", () => {
         expect(json.steps.beforeColdQuit).toEqual([{ kind: "keys", combo: "cmd+n" }, { kind: "wait", ms: 1500 }]);
         expect(json.steps.beforeRelaunchQuit).toEqual(json.steps.beforeColdQuit);
       }
+      // 2026-12-02, Farero 1.319.2: Cmd+T opens a blank chat before the quit, so Desktop restores a visible composer.
+      if (json.ade === "farero") {
+        expect(json.steps.beforeColdQuit).toEqual([
+          { kind: "keys", combo: "cmd+t" },
+          { kind: "expectText", region: { x: 345, y: 140, w: 1180, h: 760 }, text: "No messages yet", timeoutMs: 15000 },
+        ]);
+        expect(json.steps.beforeRelaunchQuit).toEqual(json.steps.beforeColdQuit);
+      }
     }
     // The folder is not read in a fixed order.
-    expect([...users].sort()).toEqual(["capy", "conductor", "orca", "superset"]);
+    expect([...users].sort()).toEqual(["capy", "conductor", "farero", "orca", "superset"]);
   });
 
   // 2026-11-10 (ADEMARK-53): every Orca A3 video showed the probe in a fresh shell ("command not found: dclaude").
